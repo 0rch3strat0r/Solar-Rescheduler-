@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solar Scheduler — Carl Stephens</title>
+  <meta name="description" content="Solar Scheduler: quick, no-pressure solar savings consultation scheduling. Reply STOP to cancel. HELP for help." />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="data:,">
+  <style>
+    :root { --bg:#0b0f14; --card:#101621; --text:#e8eef6; --muted:#a9b6c7; --brand:#3db86b; --brand-2:#25a3ff; }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(61,184,107,.15), transparent), var(--bg); color:var(--text)}
+    a{color:var(--brand-2);text-decoration:none} a:hover{text-decoration:underline}
+    .container{max-width:980px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 20px rgba(37,163,255,.25)}
+    .title{margin:0;font-size:1.1rem;letter-spacing:.2px}
+    .badge{font-size:.85rem;color:var(--muted)}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid rgba(168,183,200,.2);color:var(--muted);font-size:.8rem}
+    .hero{margin-top:24px;background:linear-gradient(180deg, rgba(37,163,255,.07), rgba(61,184,107,.07));
+      border:1px solid rgba(168,183,200,.15);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .hero h1{margin:0 0 10px;font-size:clamp(1.6rem,4vw,2.1rem)}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:600;
+      border:1px solid rgba(168,183,200,.2);background:#0f1520;color:var(--text);transition:transform .04s ease, box-shadow .2s ease}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#051019;border:none}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,163,255,.25)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:22px}
+    .card{grid-column:span 12;background:var(--card);border:1px solid rgba(168,183,200,.12);padding:18px;border-radius:14px}
+    @media (min-width:820px){.half{grid-column:span 6}}
+    h2{margin:0 0 8px;font-size:1.1rem}
+    .list{margin:10px 0 0 0;padding-left:18px;color:var(--muted)}
+    .kicker{font-size:.95rem;color:var(--muted)}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace}
+    .compliance{font-size:.95rem;color:var(--muted);line-height:1.5}
+    footer{margin:28px 0 10px;color:var(--muted);font-size:.9rem;display:grid;gap:6px}
+    .sep{height:1px;background:rgba(168,183,200,.15);margin:20px 0}
+    .small{font-size:.85rem}
+    .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <p class="title"><strong>Solar Scheduler</strong> — by Carl Stephens</p>
+          <p class="badge">Sole Proprietor • Utah & surrounding areas</p>
+        </div>
+      </div>
+      <div class="pill">Mon–Sat • 9a–8p</div>
+    </header>
+
+    <section class="hero" aria-label="Intro">
+      <h1>Quick, no-pressure solar savings review</h1>
+      <p>Book a short consultation to see updated numbers, incentives, and next steps. I focus on scheduling your visit 2–3 days out for best availability.</p>
+      <div class="cta-row">
+        <!-- SMS goes to the texting service line; Call goes to the personal phone -->
+        <a class="btn primary" href="sms:+13858326742?&body=Hi%20Carl%2C%20I'd%20like%20to%20book%20a%20solar%20consultation.">Text to Book</a>
+        <a class="btn" href="tel:+18013818883">Call</a>
+        <a class="btn" href="mailto:carl.stephens.iv@gmail.com">Email</a>
+      </div>
+      <p class="kicker small" style="margin-top:12px;">Msg&data rates may apply. Reply <span class="mono">STOP</span> to cancel. <span class="mono">HELP</span> for help.</p>
+    </section>
+
+    <div class="grid">
+      <article class="card half">
+        <h2>What I Do</h2>
+        <p class="kicker">Simple appointment coordination for homeowners considering solar.</p>
+        <ul class="list">
+          <li>Confirm interest and schedule a 30–45 minute consultation</li>
+          <li>Offer 2 specific time slots (typically 2–3 days out)</li>
+          <li>Send day-of reminders and handle reschedules</li>
+        </ul>
+      </article>
+
+      <article class="card half">
+        <h2>Who It's For</h2>
+        <p class="kicker">Homeowners who previously asked about solar savings, financing, and incentives.</p>
+        <ul class="list">
+          <li>Review federal/state incentives and timelines</li>
+          <li>Understand typical savings ranges</li>
+          <li>Decide if it's worth a full design review</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 id="consent">Consent, Opt-Outs & Privacy</h2>
+        <div class="compliance">
+          <p><strong>Consent:</strong> I text only contacts who have provided prior express written consent to receive solar-related messages from me. You may revoke consent at any time.</p>
+          <p><strong>Opt-Out:</strong> Reply <span class="mono">STOP</span> to stop messages. Reply <span class="mono">HELP</span> for help. I honor opt-outs immediately.</p>
+          <p><strong>Quiet Hours:</strong> Messages are sent 9am–8pm local time unless you request otherwise.</p>
+          <p><strong>Privacy:</strong> I do not sell personal data. Basic contact info (name, phone, email, address) is used only to schedule and confirm your appointment. For data requests, use the contact info below.</p>
+        </div>
+      </article>
+
+      <article class="card half">
+        <h2>Contact</h2>
+        <div class="compliance">
+          <p>Text (service line): <a href="sms:+13858326742">+1 (385) 832-6742</a></p>
+          <p>Call (voice): <a href="tel:+18013818883">+1 (801) 381-8883</a></p>
+          <p>Email: <a href="mailto:carl.stephens.iv@gmail.com">carl.stephens.iv@gmail.com</a></p>
+          <p>Service Area: Utah & nearby regions</p>
+        </div>
+      </article>
+
+      <article class="card half">
+        <h2>Terms (Short)</h2>
+        <div class="compliance">
+          <p>By providing your phone number and clicking submit on my consent form or texting me first, you agree to receive solar-related SMS messages from <em>Carl Stephens / Solar Scheduler</em>. Msg&data rates may apply. Frequency varies. Consent is not a condition of purchase.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="sep" aria-hidden="true"></div>
+
+    <footer>
+      <div>© <span id="year"></span> Solar Scheduler — Carl Stephens</div>
+      <div class="small">For assistance, reply <span class="mono">HELP</span> to any text or email <a href="mailto:carl.stephens.iv@gmail.com">carl.stephens.iv@gmail.com</a>. To stop texts, reply <span class="mono">STOP</span>.</div>
+      <div class="links small">
+        <a href="./consent.html">Consent Form (online)</a>
+        <span>•</span>
+        <a href="./consent-print.html">Printable PEWC Form (PDF-friendly)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

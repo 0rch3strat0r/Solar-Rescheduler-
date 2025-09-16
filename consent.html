@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Consent to Receive SMS — Solar Scheduler (PEWC)</title>
+  <meta name="robots" content="noindex"/>
+  <style>
+    :root { --bg:#0b0f14; --card:#101621; --text:#e8eef6; --muted:#a9b6c7; --brand:#3db86b; --brand-2:#25a3ff; }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans";
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(61,184,107,.15), transparent), var(--bg); color:var(--text)}
+    a{color:var(--brand-2)} .container{max-width:860px;margin:0 auto;padding:24px}
+    .card{background:var(--card);border:1px solid rgba(168,183,200,.15);border-radius:14px;padding:22px}
+    h1{font-size:1.5rem;margin:0 0 10px} p{color:var(--muted);margin:0 0 14px}
+    label{display:block;margin:10px 0 6px} input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(168,183,200,.25);background:#0f1520;color:var(--text)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:720px){.row{grid-template-columns:1fr}}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{padding:11px 16px;border-radius:12px;border:1px solid rgba(168,183,200,.25);background:#0f1520;color:var(--text);cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#051019;border:none}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace}
+    small{color:var(--muted)}
+    .disclosure{font-size:.95rem;line-height:1.5;margin-top:8px;color:var(--muted)}
+    .checkline{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Consent to Receive SMS — Solar Scheduler</h1>
+      <p>By completing this form, you authorize <strong>Solar Scheduler (Carl Stephens)</strong> to send marketing and appointment-related text messages to your mobile number.</p>
+
+      <form id="pewcForm">
+        <div class="row">
+          <div>
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" required />
+          </div>
+          <div>
+            <label for="phone">Mobile Phone (digits only) *</label>
+            <input id="phone" name="phone" inputmode="numeric" pattern="[0-9+ -]{10,17}" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="email">Email (optional)</label>
+            <input id="email" name="email" />
+          </div>
+          <div>
+            <label for="address">Address (optional)</label>
+            <input id="address" name="address" />
+          </div>
+        </div>
+
+        <div class="disclosure">
+          <div class="checkline">
+            <input type="checkbox" id="agree" required />
+            <label for="agree">
+              I agree to receive marketing SMS messages from <strong>Solar Scheduler (Carl Stephens)</strong> at the number provided. Messages may be sent using an automated system; message frequency varies. <span class="mono">Msg&data rates may apply.</span> Reply <span class="mono">STOP</span> to cancel; <span class="mono">HELP</span> for help. Consent is not a condition of purchase.
+            </label>
+          </div>
+          <small>Submitting this form records your consent with a timestamp. You may revoke consent at any time by replying STOP.</small>
+        </div>
+
+        <div class="btns">
+          <button type="submit" class="btn primary">Sign & Send</button>
+          <button type="button" class="btn" id="printBtn">Print this page</button>
+          <a class="btn" href="./" role="button">Back to Home</a>
+        </div>
+      </form>
+
+      <p id="status" style="margin-top:12px;"></p>
+    </div>
+
+    <p style="margin-top:10px;"><small>Questions? Email <a href="mailto:carl.stephens.iv@gmail.com">carl.stephens.iv@gmail.com</a> or call <a href="tel:+18013818883">+1 (801) 381-8883</a>.</small></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('pewcForm');
+    const statusEl = document.getElementById('status');
+    const printBtn = document.getElementById('printBtn');
+
+    printBtn.addEventListener('click', () => window.print());
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const agree = document.getElementById('agree').checked;
+
+      if (!agree) {
+        statusEl.textContent = 'Please check the consent box to proceed.';
+        return;
+      }
+      const ts = new Date().toISOString();
+
+      // Compose a mailto with the consent details (static-site friendly)
+      const subject = encodeURIComponent(`PEWC Consent - ${name} - ${phone}`);
+      const bodyLines = [
+        'PEWC CONSENT RECORD',
+        '--------------------',
+        `Name: ${name}`,
+        `Mobile: ${phone}`,
+        `Email: ${email || '(none)'}`,
+        `Address: ${address || '(none)'}`,
+        `Consent: I agree to receive marketing SMS from Solar Scheduler (Carl Stephens).`,
+        'Disclosure acknowledged: autodialed marketing SMS; frequency varies; Msg&data rates may apply; STOP to cancel; HELP for help; consent not a condition of purchase.',
+        `Timestamp (ISO): ${ts}`,
+        `User Agent: ${navigator.userAgent}`
+      ];
+      const body = encodeURIComponent(bodyLines.join('\n'));
+      const href = `mailto:carl.stephens.iv@gmail.com?subject=${subject}&body=${body}`;
+
+      // Open default email client to send the consent record
+      window.location.href = href;
+      statusEl.textContent = 'Opening your email app to send consent. If nothing opens, email the details above to carl.stephens.iv@gmail.com.';
+    });
+  </script>
+</body>
+</html>
